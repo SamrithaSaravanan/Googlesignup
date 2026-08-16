@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Google Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 450px;
+            padding: 35px;
+            border: 1px solid #dadce0;
+            border-radius: 10px;
+        }
+
+        .google {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .google span:nth-child(1) { color: #4285f4; }
+        .google span:nth-child(2) { color: #ea4335; }
+        .google span:nth-child(3) { color: #fbbc05; }
+        .google span:nth-child(4) { color: #4285f4; }
+        .google span:nth-child(5) { color: #34a853; }
+        .google span:nth-child(6) { color: #ea4335; }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #5f6368;
+            margin-bottom: 25px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            width: 100%;
+            height: 50px;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border: 2px solid #1a73e8;
+        }
+
+        .username-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dadce0;
+            border-radius: 5px;
+            height: 50px;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            padding: 0 12px;
+        }
+
+        .username-box:focus-within {
+            border: 2px solid #1a73e8;
+        }
+
+        .username-box input {
+            border: none;
+            outline: none;
+            height: 46px;
+            padding: 0;
+        }
+
+        .gmail {
+            color: #5f6368;
+            white-space: nowrap;
+        }
+
+        .hint {
+            font-size: 13px;
+            color: #5f6368;
+            margin-bottom: 25px;
+        }
+
+        .password-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .show-password {
+            margin: 5px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .show-password input {
+            width: auto;
+            height: auto;
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .signin {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .create {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .create:hover {
+            background: #1769d1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="google">
+            <span>G</span><span>o</span><span>o</span>
+            <span>g</span><span>l</span><span>e</span>
+        </div>
+
+        <h1>Create your Google Account</h1>
+
+        <p class="subtitle">
+            Enter your information to create your account
+        </p>
+
+        <div class="row">
+            <input type="text" placeholder="First name">
+            <input type="text" placeholder="Last name">
+        </div>
+
+        <div class="username-box">
+            <input type="text" placeholder="Username">
+            <span class="gmail">@gmail.com</span>
+        </div>
+
+        <p class="hint">
+            You can use letters, numbers & periods
+        </p>
+
+        <div class="password-row">
+            <input type="password" id="password" placeholder="Password">
+            <input type="password" id="confirm" placeholder="Confirm">
+        </div>
+
+        <p class="hint">
+            Use 8 or more characters with a mix of letters, numbers & symbols
+        </p>
+
+        <label class="show-password">
+            <input type="checkbox" onclick="showPassword()">
+            Show password
+        </label>
+
+        <div class="bottom">
+            <a href="#" class="signin">Sign in instead</a>
+
+            <button class="create" onclick="createAccount()">
+                Create account
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function showPassword() {
+            let password = document.getElementById("password");
+            let confirm = document.getElementById("confirm");
+
+            if (password.type === "password") {
+                password.type = "text";
+                confirm.type = "text";
+            } else {
+                password.type = "password";
+                confirm.type = "password";
+            }
+        }
+
+        function createAccount() {
+            alert("This is a demo Google-style sign-up page.");
+        }
+    </script>
+
+</body>
+</html>
