@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Create Google Account</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create your Google Account</title>
 
     <style>
         * {
@@ -10,73 +13,187 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #fff;
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #ffffff;
+
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+
+            color: #202124;
         }
+
+        /* Main Container */
 
         .container {
-            width: 450px;
-            padding: 35px;
+            width: 760px;
+            min-height: 480px;
+
             border: 1px solid #dadce0;
-            border-radius: 10px;
+
+            border-radius: 12px;
+
+            padding: 40px;
+
+            display: flex;
+
+            gap: 70px;
+
+            background: #ffffff;
         }
+
+        /* Left Section */
+
+        .left {
+            width: 45%;
+        }
+
+        /* Google Logo */
 
         .google {
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 20px;
+            font-size: 30px;
+
+            font-weight: 500;
+
+            margin-bottom: 30px;
+
+            letter-spacing: -1px;
         }
 
-        .google span:nth-child(1) { color: #4285f4; }
-        .google span:nth-child(2) { color: #ea4335; }
-        .google span:nth-child(3) { color: #fbbc05; }
-        .google span:nth-child(4) { color: #4285f4; }
-        .google span:nth-child(5) { color: #34a853; }
-        .google span:nth-child(6) { color: #ea4335; }
+        .google span:nth-child(1) {
+            color: #4285f4;
+        }
+
+        .google span:nth-child(2) {
+            color: #ea4335;
+        }
+
+        .google span:nth-child(3) {
+            color: #fbbc05;
+        }
+
+        .google span:nth-child(4) {
+            color: #4285f4;
+        }
+
+        .google span:nth-child(5) {
+            color: #34a853;
+        }
+
+        .google span:nth-child(6) {
+            color: #ea4335;
+        }
+
+        /* Heading */
 
         h1 {
-            font-size: 24px;
+            font-size: 30px;
+
             font-weight: 400;
-            margin: 0 0 10px;
+
+            line-height: 1.3;
+
+            margin: 0 0 12px;
         }
 
         .subtitle {
+            font-size: 16px;
+
+            line-height: 1.5;
+
             color: #5f6368;
-            margin-bottom: 25px;
+
+            margin: 0;
         }
 
-        .row {
-            display: flex;
-            gap: 12px;
+        /* Right Section */
+
+        .right {
+            width: 55%;
+
+            padding-top: 62px;
+        }
+
+        /* Input Group */
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+
+            font-size: 14px;
+
+            color: #3c4043;
+
+            margin-bottom: 7px;
         }
 
         input {
             width: 100%;
-            height: 50px;
-            padding: 12px;
+
+            height: 52px;
+
+            padding: 0 14px;
+
             border: 1px solid #dadce0;
-            border-radius: 5px;
+
+            border-radius: 4px;
+
             font-size: 16px;
+
+            color: #202124;
+
             outline: none;
+
+            transition: border 0.2s;
+        }
+
+        input:hover {
+            border-color: #5f6368;
         }
 
         input:focus {
             border: 2px solid #1a73e8;
+
+            padding-left: 13px;
         }
+
+        input::placeholder {
+            color: #80868b;
+        }
+
+        /* Name Row */
+
+        .name-row {
+            display: flex;
+
+            gap: 12px;
+        }
+
+        .name-row .input-group {
+            flex: 1;
+        }
+
+        /* Username */
 
         .username-box {
             display: flex;
-            align-items: center;
+
+            height: 52px;
+
             border: 1px solid #dadce0;
-            border-radius: 5px;
-            height: 50px;
-            margin-top: 15px;
-            margin-bottom: 8px;
-            padding: 0 12px;
+
+            border-radius: 4px;
+
+            overflow: hidden;
         }
 
         .username-box:focus-within {
@@ -85,65 +202,227 @@
 
         .username-box input {
             border: none;
-            outline: none;
-            height: 46px;
-            padding: 0;
+
+            height: 50px;
+
+            border-radius: 0;
+
+            flex: 1;
+
+            min-width: 0;
+        }
+
+        .username-box input:focus {
+            border: none;
+
+            padding-left: 14px;
         }
 
         .gmail {
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 12px;
+
+            background: #f8f9fa;
+
             color: #5f6368;
+
+            font-size: 14px;
+
             white-space: nowrap;
         }
 
+        /* Hint */
+
         .hint {
-            font-size: 13px;
+            margin: -12px 0 22px;
+
             color: #5f6368;
-            margin-bottom: 25px;
+
+            font-size: 12px;
+
+            line-height: 1.4;
         }
+
+        /* Password */
 
         .password-row {
             display: flex;
+
             gap: 12px;
         }
 
+        .password-row .input-group {
+            flex: 1;
+        }
+
+        /* Show Password */
+
         .show-password {
-            margin: 5px 0 25px;
             display: flex;
+
             align-items: center;
+
             gap: 8px;
+
+            margin: 4px 0 25px;
+
             font-size: 14px;
+
+            color: #3c4043;
+
+            cursor: pointer;
         }
 
         .show-password input {
-            width: auto;
-            height: auto;
+            width: 18px;
+
+            height: 18px;
+
+            margin: 0;
+
+            cursor: pointer;
         }
+
+        /* Bottom */
 
         .bottom {
             display: flex;
+
             justify-content: space-between;
+
             align-items: center;
+
             margin-top: 10px;
         }
 
         .signin {
             color: #1a73e8;
+
             text-decoration: none;
+
+            font-size: 14px;
+
             font-weight: 500;
         }
 
+        .signin:hover {
+            text-decoration: underline;
+        }
+
+        /* Create Button */
+
         .create {
             background: #1a73e8;
-            color: white;
+
+            color: #ffffff;
+
             border: none;
-            padding: 11px 24px;
-            border-radius: 5px;
-            font-size: 15px;
+
+            padding: 12px 25px;
+
+            border-radius: 4px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
             cursor: pointer;
+
+            transition: background 0.2s;
         }
 
         .create:hover {
             background: #1769d1;
+
+            box-shadow:
+                0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .create:active {
+            background: #1558b0;
+        }
+
+        /* Error */
+
+        .error {
+            display: none;
+
+            color: #d93025;
+
+            font-size: 12px;
+
+            margin-top: -12px;
+
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 800px) {
+
+            body {
+                align-items: flex-start;
+
+                padding: 20px;
+            }
+
+            .container {
+                width: 100%;
+
+                max-width: 500px;
+
+                min-height: auto;
+
+                flex-direction: column;
+
+                gap: 20px;
+
+                padding: 30px;
+
+                border: none;
+
+                box-shadow: none;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+            }
+
+            .right {
+                padding-top: 0;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .name-row,
+            .password-row {
+                flex-direction: column;
+
+                gap: 0;
+            }
+
+            .bottom {
+                margin-top: 20px;
+            }
+
         }
     </style>
 </head>
@@ -152,72 +431,272 @@
 
     <div class="container">
 
-        <div class="google">
-            <span>G</span><span>o</span><span>o</span>
-            <span>g</span><span>l</span><span>e</span>
+        <!-- LEFT SIDE -->
+
+        <div class="left">
+
+            <div class="google">
+
+                <span>G</span>
+                <span>o</span>
+                <span>o</span>
+                <span>g</span>
+                <span>l</span>
+                <span>e</span>
+
+            </div>
+
+            <h1>
+                Create your Google Account
+            </h1>
+
+            <p class="subtitle">
+                Enter your information to create your account.
+            </p>
+
         </div>
 
-        <h1>Create your Google Account</h1>
 
-        <p class="subtitle">
-            Enter your information to create your account
-        </p>
+        <!-- RIGHT SIDE -->
 
-        <div class="row">
-            <input type="text" placeholder="First name">
-            <input type="text" placeholder="Last name">
-        </div>
+        <div class="right">
 
-        <div class="username-box">
-            <input type="text" placeholder="Username">
-            <span class="gmail">@gmail.com</span>
-        </div>
+            <form id="signupForm">
 
-        <p class="hint">
-            You can use letters, numbers & periods
-        </p>
+                <!-- NAME -->
 
-        <div class="password-row">
-            <input type="password" id="password" placeholder="Password">
-            <input type="password" id="confirm" placeholder="Confirm">
-        </div>
+                <div class="name-row">
 
-        <p class="hint">
-            Use 8 or more characters with a mix of letters, numbers & symbols
-        </p>
+                    <div class="input-group">
 
-        <label class="show-password">
-            <input type="checkbox" onclick="showPassword()">
-            Show password
-        </label>
+                        <label for="firstName">
+                            First name
+                        </label>
 
-        <div class="bottom">
-            <a href="#" class="signin">Sign in instead</a>
+                        <input
+                            type="text"
+                            id="firstName"
+                            placeholder="First name"
+                            required
+                        >
 
-            <button class="create" onclick="createAccount()">
-                Create account
-            </button>
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="lastName">
+                            Last name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            placeholder="Last name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- USERNAME -->
+
+                <div class="input-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="username-box">
+
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Username"
+                            required
+                        >
+
+                        <span class="gmail">
+                            @gmail.com
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p class="hint">
+                    You can use letters, numbers and periods.
+                </p>
+
+
+                <!-- PASSWORD -->
+
+                <div class="password-row">
+
+                    <div class="input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="confirmPassword">
+                            Confirm
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <p class="hint">
+                    Use 8 or more characters with a mix of
+                    letters, numbers and symbols.
+                </p>
+
+
+                <!-- ERROR -->
+
+                <p
+                    id="error"
+                    class="error"
+                >
+                    Passwords do not match.
+                </p>
+
+
+                <!-- SHOW PASSWORD -->
+
+                <label class="show-password">
+
+                    <input
+                        type="checkbox"
+                        id="showPassword"
+                    >
+
+                    Show password
+
+                </label>
+
+
+                <!-- BOTTOM -->
+
+                <div class="bottom">
+
+                    <a
+                        href="#"
+                        class="signin"
+                    >
+                        Sign in instead
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="create"
+                    >
+                        Create account
+                    </button>
+
+                </div>
+
+            </form>
+
         </div>
 
     </div>
 
+
     <script>
-        function showPassword() {
-            let password = document.getElementById("password");
-            let confirm = document.getElementById("confirm");
 
-            if (password.type === "password") {
-                password.type = "text";
-                confirm.type = "text";
-            } else {
-                password.type = "password";
-                confirm.type = "password";
-            }
-        }
+        /* Show Password */
 
-        function createAccount() {
-            alert("This is a demo Google-style sign-up page.");
-        }
+        document
+            .getElementById("showPassword")
+            .addEventListener("change", function () {
+
+                const password =
+                    document.getElementById("password");
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword");
+
+
+                if (this.checked) {
+
+                    password.type = "text";
+
+                    confirmPassword.type = "text";
+
+                } else {
+
+                    password.type = "password";
+
+                    confirmPassword.type = "password";
+
+                }
+
+            });
+
+
+        /* Form Validation */
+
+        document
+            .getElementById("signupForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+
+                const password =
+                    document.getElementById("password").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                const error =
+                    document.getElementById("error");
+
+
+                if (password !== confirmPassword) {
+
+                    error.style.display = "block";
+
+                    return;
+
+                }
+
+
+                error.style.display = "none";
+
+
+                alert(
+                    "Google account created successfully! (Demo)"
+                );
+
+            });
+
     </script>
 
 </body>
